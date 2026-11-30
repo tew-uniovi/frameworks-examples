@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="img/aquaapp-logo-horizontal.svg" alt="Logo de aquaapp" width="320"/>
+  <img src="../img/aquaapp-logo-horizontal.svg" alt="Logo de Aquaapp" width="320"/>
 </p>
 
-<p align="center"><i>Cliente web de aquaapp (gestión de embalses) construido con Angular y Angular Material</i></p>
+<p align="center"><i>Cliente web de Aquaapp (gestión de embalses) construido con Angular y Angular Material</i></p>
 
 <p align="center">
-  <img src="img/hero-aquaapp-angular.svg" alt="Pantalla principal de aquaapp (el listado de embalses) en escritorio y en móvil" width="900"/>
+  <img src="img/hero-aquaapp-angular.svg" alt="Pantalla principal de Aquaapp (el listado de embalses) en escritorio y en móvil" width="900"/>
 </p>
 
 <p align="center">
@@ -60,7 +60,7 @@
 
 ## Descripción del proyecto
 
-**aquaapp (variante Angular)** es una reimplementación del cliente web de aquaapp, la aplicación para consultar y
+**Aquaapp (variante Angular)** es una reimplementación del cliente web de Aquaapp, la aplicación para consultar y
 gestionar los embalses de una cuenca. El original es una SPA en HTML5, CSS3 y TypeScript puro con Bootstrap
 (`aquaapp-cliente`, en el repositorio `YYyy-tew-ZZ-UOXXXXX`); esta variante ofrece **la misma funcionalidad** con
 **Angular 22** (componentes *standalone*, *signals* y detección de cambios *zoneless*) y **Angular Material**
@@ -165,11 +165,11 @@ con la versión de **escritorio** (izquierda) y la de **móvil** (derecha).
 │   └── 📄 styles.scss                            # Tema Material 3 (azul, claro/oscuro) y estilos globales
 ├── 📁 public/
 │   ├── 📁 i18n/                                  # es.json y en.json (claves del cliente original)
-│   ├── 📁 img/                                   # Logo de aquaapp
+│   ├── 📁 img/                                   # Logo de Aquaapp
 │   └── 📄 favicon.ico
 ├── 📁 nginx/
 │   └── 📄 default.conf.template                  # Estáticos bajo /aquaapp/ + proxy /api y /auth
-├── 📁 img/                                       # Capturas SVG y logos de este README
+├── 📁 img/                                       # Capturas SVG de este README (los logos están en ../img)
 ├── 📄 Dockerfile                                 # Compilación con Node y servidor nginx
 ├── 📄 proxy.conf.json                            # Proxy de «ng serve» (desarrollo)
 ├── 📄 angular.json
@@ -260,7 +260,7 @@ flowchart LR
 |---|---|---|
 | Node.js | 22.22+, 24.15+ o 26+ (probado con 24) | Compilar y ejecutar la aplicación en desarrollo (`npm start`, `ng build`, `ng test`) |
 | Docker | 24+ | Construir la imagen y desplegar con nginx |
-| Backend de aquaapp | — | Backend Spring Boot (`backend`) y servicio de autenticación (`auth`) de `YYyy-tew-ZZ-UOXXXXX` arrancados con Docker en la red `aquaapp-network` |
+| Backend de Aquaapp | — | Backend Spring Boot (`backend`) y servicio de autenticación (`auth`) de `YYyy-tew-ZZ-UOXXXXX` arrancados con Docker en la red `aquaapp-network` |
 
 ### Variables de entorno
 
@@ -357,6 +357,5 @@ Este proyecto se distribuye bajo licencia [MIT](https://opensource.org/licenses/
 ---
 
 <p align="center">
-  <img src="img/logo-epigijon.png" alt="Logo EPI Gijón" width="32" style="vertical-align: middle;"/>
-  &nbsp;Tecnologías Web - Grado en Ingeniería Informática de Tecnologías de la Información
+  <a href="https://www.epigijon.uniovi.es/"><img src="../img/tew-footer.svg" alt="Tecnologías Web - Grado en Ingeniería Informática de Tecnologías de la Información, Escuela Politécnica de Ingeniería de Gijón (Universidad de Oviedo)" height="28"/></a>
 </p>

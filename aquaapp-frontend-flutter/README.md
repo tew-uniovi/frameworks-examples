@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="img/aquaapp-logo-horizontal.svg" alt="Logo de aquaapp" width="320"/>
+  <img src="../img/aquaapp-logo-horizontal.svg" alt="Logo de Aquaapp" width="320"/>
 </p>
 
-<p align="center"><i>aquaapp — Gestión de recursos hídricos · Cliente web con Flutter (Material 3)</i></p>
+<p align="center"><i>Aquaapp — Gestión de recursos hídricos · Cliente web con Flutter (Material 3)</i></p>
 
 <p align="center">
-  <img src="img/hero-aquaapp-flutter.svg" alt="Listado de embalses de aquaapp (Flutter) en escritorio y en móvil" width="900"/>
+  <img src="img/hero-aquaapp-flutter.svg" alt="Listado de embalses de Aquaapp (Flutter) en escritorio y en móvil" width="900"/>
 </p>
 
 <p align="center">
@@ -57,7 +57,7 @@
 
 ## Descripción del proyecto
 
-**aquaapp (Flutter)** es una variante del cliente web de aquaapp —la gestión de embalses del Principado de Asturias—
+**Aquaapp (Flutter)** es una variante del cliente web de Aquaapp —la gestión de embalses del Principado de Asturias—
 construida con **Flutter Web**, **Material 3** y los iconos de Flutter (`Icons.*`). Tiene la misma funcionalidad que el
 cliente original (`aquaapp-cliente`) (TypeScript + Bootstrap), pero con la
 interfaz y las convenciones nativas de Flutter, y consume la API REST del backend Spring Boot y el servicio de
@@ -173,11 +173,11 @@ autenticación en Rust de ese mismo proyecto.
 - 📄 `lib/app.dart` — `MaterialApp` (Material 3, tema claro/oscuro, localización es/en) y `AppScope` (`InheritedNotifier`)
 - 📁 `assets/i18n/` — `es.json` y `en.json` del cliente original, más unas pocas claves nuevas (avisos, validación, «Cancelar»)
 - 📁 `assets/fonts/` — Roboto (Apache 2.0), incluida para no descargarla de Google Fonts
-- 📄 `assets/aquaapp-logo-horizontal.svg` — Logo original con el rótulo convertido a trazados (`flutter_svg` no pinta `<text>`)
-- 📁 `web/` — `index.html`, `manifest.json`, favicon original e iconos de la PWA derivados de él
+- 📄 `assets/aquaapp-logo-horizontal.svg` — Logo de Aquaapp (el rótulo ya está en trazados, porque `flutter_svg` no pinta `<text>`)
+- 📁 `web/` — `index.html`, `manifest.json`, favicon e iconos de la PWA generados a partir del icono de Aquaapp
 - 📄 `nginx/default.conf.template` — Plantilla de nginx: estáticos bajo `/aquaapp/` y proxy de `/api/` y `/auth/`
 - 📁 `test/` — Pruebas unitarias y de widget (`flutter test`)
-- 📁 `img/` — Logos y capturas de este README
+- 📁 `img/` — Capturas de este README (los logos están en `../img`)
 - 📄 `Dockerfile` — Compilación multi-etapa: imagen de Flutter → nginx
 
 ## Mapa de navegación
@@ -252,7 +252,7 @@ flowchart LR
 |---|---|---|
 | Docker | 24+ | Construir y ejecutar el cliente, y lanzar `flutter analyze`/`flutter test` sin instalar Flutter |
 | Flutter SDK | 3.44 (Dart 3.12) | Solo para desarrollar en local (`flutter run`); el `Dockerfile` ya trae el SDK |
-| Backend de aquaapp | — | `auth` (9000) y `backend` (8080), con su compose en la red `aquaapp-network` |
+| Backend de Aquaapp | — | `auth` (9000) y `backend` (8080), con su compose en la red `aquaapp-network` |
 
 ### Variables de entorno
 
@@ -335,6 +335,5 @@ Este proyecto se distribuye bajo licencia [MIT](https://opensource.org/licenses/
 ---
 
 <p align="center">
-  <img src="img/logo-epigijon.png" alt="Logo EPI Gijón" width="32" style="vertical-align: middle;"/>
-  &nbsp;Tecnologías Web - Grado en Ingeniería Informática de Tecnologías de la Información
+  <a href="https://www.epigijon.uniovi.es/"><img src="../img/tew-footer.svg" alt="Tecnologías Web - Grado en Ingeniería Informática de Tecnologías de la Información, Escuela Politécnica de Ingeniería de Gijón (Universidad de Oviedo)" height="28"/></a>
 </p>

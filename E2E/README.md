@@ -1,7 +1,7 @@
-# Pruebas de sistema (E2E) — aquaapp con Angular, React y Flutter
+# Pruebas de sistema (E2E) — Aquaapp con Angular, React y Flutter
 
 Una **única suite de [Playwright](https://playwright.dev/)** que se ejecuta tal cual contra los tres clientes de
-*aquaapp*, y comprueba que se comportan igual: login, registro, listado, edición y borrado de embalses. Cada cliente
+*Aquaapp*, y comprueba que se comportan igual: login, registro, listado, edición y borrado de embalses. Cada cliente
 es un *proyecto* de Playwright (`angular`, `react`, `flutter`); lo único que cambia entre ellos es la URL y el atributo
 HTML donde se publican los identificadores de prueba.
 

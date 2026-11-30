@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="aquaapp-frontend-react/img/logo-epigijon.png" alt="Logo de la Escuela Politécnica de Ingeniería de Gijón (Universidad de Oviedo)" width="240"/>
+  <img src="img/logo-epigijon.svg" alt="Logo de la Escuela Politécnica de Ingeniería de Gijón (Universidad de Oviedo)" width="240"/>
 </p>
 
 # Aquaapp con distintos frameworks — Tecnologías Web
 
-Un mismo cliente web, **tres implementaciones**. Este repositorio contiene el cliente de *aquaapp* (gestión de
+Un mismo cliente web, **tres implementaciones**. Este repositorio contiene el cliente de *Aquaapp* (gestión de
 embalses) reescrito en **Angular**, **React** y **Flutter**, con las mismas funcionalidades y la misma API: login y
 registro con JWT, CRUD de embalses con filtro y paginación, panel de indicadores, selector de idioma (es/en) y
 tratamiento de errores `401` y `403`. Cada variante usa los componentes e iconos propios de su ecosistema, para que
@@ -27,19 +27,19 @@ Estos son los clientes disponibles:
 ## Angular
 
 <p align="center">
-  <img src="aquaapp-frontend-angular/img/hero-aquaapp-angular.svg" alt="Cliente de aquaapp en Angular, en escritorio y en móvil" width="900"/>
+  <img src="aquaapp-frontend-angular/img/hero-aquaapp-angular.svg" alt="Cliente de Aquaapp en Angular, en escritorio y en móvil" width="900"/>
 </p>
 
 ## React
 
 <p align="center">
-  <img src="aquaapp-frontend-react/img/hero-aquaapp-react.svg" alt="Cliente de aquaapp en React, en escritorio y en móvil" width="900"/>
+  <img src="aquaapp-frontend-react/img/hero-aquaapp-react.svg" alt="Cliente de Aquaapp en React, en escritorio y en móvil" width="900"/>
 </p>
 
 ## Flutter
 
 <p align="center">
-  <img src="aquaapp-frontend-flutter/img/hero-aquaapp-flutter.svg" alt="Cliente de aquaapp en Flutter, en escritorio y en móvil" width="900"/>
+  <img src="aquaapp-frontend-flutter/img/hero-aquaapp-flutter.svg" alt="Cliente de Aquaapp en Flutter, en escritorio y en móvil" width="900"/>
 </p>
 
 ---
@@ -148,12 +148,14 @@ Usuarios de prueba del servicio de autenticación:
 ├── 📁 aquaapp-frontend-react/     # React + Vite + Material UI
 ├── 📁 aquaapp-frontend-flutter/   # Flutter Web + Material 3
 ├── 📁 E2E/                        # pruebas de sistema con Playwright (una suite para los tres clientes)
+├── 📁 img/                        # logos, iconos y configuración para regenerar las capturas
 ├── 📁 .github/
 │   ├── 📁 workflows/
 │   │   └── 📄 e2e.yml             # ejecuta las pruebas de sistema en cada PR, push a main y a mano
 │   └── 📄 dependabot.yml          # actualizaciones mensuales de dependencias, imágenes de Docker y acciones
 ├── 📄 docker-compose.yml          # despliega los tres clientes en la red aquaapp-network
-└── 📄 .env.example
+├── 📄 .env.example
+└── 📄 CLAUDE.md                   # guía del repositorio (en inglés)
 ```
 
 ## Pruebas de sistema
@@ -196,6 +198,5 @@ Si encuentras un error o tienes alguna duda, [**abre una issue**](https://github
 ---
 
 <p align="center">
-  <img src="aquaapp-frontend-react/img/logo-epigijon.png" alt="Logo EPI Gijón" width="32" style="vertical-align: middle;"/>
-  &nbsp;Tecnologías Web - Grado en Ingeniería Informática de Tecnologías de la Información
+  <a href="https://www.epigijon.uniovi.es/"><img src="img/tew-footer.svg" alt="Tecnologías Web - Grado en Ingeniería Informática de Tecnologías de la Información, Escuela Politécnica de Ingeniería de Gijón (Universidad de Oviedo)" height="28"/></a>
 </p>

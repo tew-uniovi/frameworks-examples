@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="img/aquaapp-logo-horizontal.svg" alt="Logo de aquaapp" width="320"/>
+  <img src="../img/aquaapp-logo-horizontal.svg" alt="Logo de Aquaapp" width="320"/>
 </p>
 
-<p align="center"><i>aquaapp — Gestión de recursos hídricos · Cliente web con React y Material UI</i></p>
+<p align="center"><i>Aquaapp — Gestión de recursos hídricos · Cliente web con React y Material UI</i></p>
 
 <p align="center">
-  <img src="img/hero-aquaapp-react.svg" alt="Listado de embalses de aquaapp (React) en escritorio y en móvil" width="900"/>
+  <img src="img/hero-aquaapp-react.svg" alt="Listado de embalses de Aquaapp (React) en escritorio y en móvil" width="900"/>
 </p>
 
 <p align="center">
@@ -60,7 +60,7 @@
 
 ## Descripción del proyecto
 
-**aquaapp (React)** es una de las variantes del cliente web de aquaapp, la aplicación de gestión de recursos
+**Aquaapp (React)** es una de las variantes del cliente web de Aquaapp, la aplicación de gestión de recursos
 hídricos del Principado de Asturias de la práctica de Tecnologías Web. Es una SPA construida con **React 19,
 TypeScript y Vite**, con la interfaz en **Material UI (MUI)**, que reproduce la funcionalidad del cliente original
 (HTML + TypeScript sin framework, en `aquaapp-cliente` de `YYyy-tew-ZZ-UOXXXXX`) y consume la misma API REST: el
@@ -151,7 +151,7 @@ Es una de las tres variantes del cliente (Angular, React y Flutter) que viven en
 │   ├── 📁 context/          # Contextos de sesión (JWT) e i18n y sus providers
 │   ├── 📁 hooks/            # useEmbalses, useListado, useBodyListo
 │   ├── 📁 utils/            # Funciones puras: jwt, i18n (Intl), filtro y paginación
-│   ├── 📁 assets/           # Logo de aquaapp
+│   ├── 📁 assets/           # Logo de Aquaapp
 │   ├── 📁 test/             # Utilidades de las pruebas (setup, JWT falso, render con i18n)
 │   ├── 📄 App.tsx
 │   ├── 📄 main.tsx
@@ -161,7 +161,7 @@ Es una de las tres variantes del cliente (Angular, React y Flutter) que viven en
 │   └── 📄 favicon.ico
 ├── 📁 nginx/
 │   └── 📄 default.conf.template
-├── 📁 img/                  # Logos y capturas (SVG) de este README
+├── 📁 img/                  # Capturas (SVG) de este README (los logos están en ../img)
 ├── 📄 index.html
 ├── 📄 vite.config.ts
 ├── 📄 tsconfig.json         # (+ tsconfig.app.json y tsconfig.node.json)
@@ -346,6 +346,5 @@ Este proyecto se distribuye bajo licencia [MIT](https://opensource.org/licenses/
 ---
 
 <p align="center">
-  <img src="img/logo-epigijon.png" alt="Logo EPI Gijón" width="32" style="vertical-align: middle;"/>
-  &nbsp;Tecnologías Web - Grado en Ingeniería Informática de Tecnologías de la Información
+  <a href="https://www.epigijon.uniovi.es/"><img src="../img/tew-footer.svg" alt="Tecnologías Web - Grado en Ingeniería Informática de Tecnologías de la Información, Escuela Politécnica de Ingeniería de Gijón (Universidad de Oviedo)" height="28"/></a>
 </p>
