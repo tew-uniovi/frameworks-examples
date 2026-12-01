@@ -47,12 +47,9 @@ Estos son los clientes disponibles:
 ## ¿Por qué estos tres frameworks?
 
 La elección de React y Angular se apoya en el análisis de popularidad de
-[Thomas Krotoff, «React vs others»](https://gist.github.com/tkrotoff/b1caa4c3a185629299ec234d2314e190), que recopila
-desde 2018 encuestas (Stack Overflow, State of JS, JetBrains), descargas de npm y otras fuentes. Conviene leerlo con
-cautela: es un recopilatorio de un autor independiente, con gráficas de fuentes distintas, y mide **popularidad y
-ecosistema**, no calidad técnica.
-
-### React y Angular: los dos frameworks web más usados
+[Thomas Krotoff, "React vs others"](https://gist.github.com/tkrotoff/b1caa4c3a185629299ec234d2314e190), un
+recopilatorio de encuestas (Stack Overflow, State of JS, JetBrains) y otras fuentes. Mide popularidad y ecosistema, no
+calidad técnica.
 
 | Framework | Uso (State of JS 2025) | Popularidad (Stack Overflow 2025) | Satisfacción (State of JS 2025) |
 |---|---|---|---|
@@ -61,25 +58,14 @@ ecosistema**, no calidad técnica.
 | Vue | 52 % | 17,6 % | 84 % |
 | Svelte | 27 % | 7,2 % | 86 % |
 
-- **React** es, con diferencia, el más usado en todas las encuestas del artículo. Su conclusión es que sigue creciendo
-  más rápido que las alternativas y que estas, aunque quizá técnicamente mejores, no lo son lo bastante como para
-  compensar el coste de migrar y reaprender; además, un framework de interfaz tiene un fuerte **efecto red**: al
-  usar el más popular se hereda todo su ecosistema de herramientas y librerías (aquí, por ejemplo, Material UI).
-- **Angular** es la otra gran referencia: queda por delante de Vue y de Svelte en popularidad en Stack Overflow
-  (18,2 %) y, según JetBrains 2023, lo usa un 20 % de los desarrolladores. Aporta un contrapunto útil a React: es un
-  framework completo y con criterio propio (inyección de dependencias, formularios, cliente HTTP y *signals* de serie),
-  frente a una biblioteca que se completa con el ecosistema.
-- **Vue y Svelte** quedan fuera. El artículo los valora mejor (satisfacción del 84 % y el 86 %), pero su uso es
-  bastante menor (52 % y 27 %), así que aportan menos para comparar enfoques ampliamente utilizados.
-
-La contrapartida de Angular también aparece en los datos: su satisfacción (48 % en State of JS 2025, 44,7 % «admirado»
-en Stack Overflow) es la más baja de las cuatro. Se ha mantenido porque interesa comparar un framework muy extendido
-y estructurado con una biblioteca ligera, no porque sea el más querido.
-
-### Flutter: desarrollo multiplataforma y nativo
-
-Flutter se incluye porque es un entorno de desarrollo **multiplataforma y nativo para Android (e iOS)**: permite crear
-aplicaciones nativas para ambos sistemas operativos a partir de una misma base de código.
+- **React** es el más usado en todas las encuestas. Según el artículo, las alternativas no mejoran lo bastante como
+  para compensar el coste de migrar, y usar el más popular da acceso a todo su ecosistema (aquí, Material UI).
+- **Angular** es la otra gran referencia y un buen contrapunto: un framework completo y con criterio propio frente a
+  una liberia. Es también el menos valorado de los cuatro (48 % de satisfacción), pero interesa comparar enfoques
+  muy extendidos, no los mejores valorados.
+- **Vue y Svelte** quedan fuera: se valoran mejor, pero se usan bastante menos.
+- **Flutter** se incluye por ser un entorno de desarrollo multiplataforma y nativo para Android (e iOS), que permite
+  crear aplicaciones nativas para ambos sistemas operativos.
 
 ## Arquitectura
 
@@ -158,12 +144,26 @@ Usuarios de prueba del servicio de autenticación:
 └── 📄 CLAUDE.md                   # guía del repositorio (en inglés)
 ```
 
-## Pruebas de sistema
+## Pruebas
+
+### Pruebas unitarias
+
+Cada cliente tiene sus propias pruebas, que no necesitan el backend:
+
+| Cliente | Comando | Qué cubre |
+|---|---|---|
+| Angular | `cd aquaapp-frontend-angular && npm test` | 11 pruebas con Vitest y jsdom: sesión (token, usuario, caducidad), embalses (filtro, paginación de 5, nivel medio), interceptor del `Bearer` y aviso de error. |
+| React | `cd aquaapp-frontend-react && npm run lint && npm test` | Oxlint y 22 pruebas con Vitest y Testing Library: JWT, i18n, filtro y paginación, API de embalses y validación del formulario. |
+| Flutter | `docker run --rm -v "$PWD/aquaapp-frontend-flutter:/app" -w /app ghcr.io/cirruslabs/flutter:3.44.0 flutter test` | 25 pruebas unitarias y de widget con un backend simulado: i18n, JWT, filtro y paginación, y los flujos de login, registro, listado, formulario y errores `401` y `403`. `flutter analyze` se lanza igual. |
+
+### Pruebas de sistema
 
 La carpeta [`E2E/`](E2E/README.md) contiene **una única suite de [Playwright](https://playwright.dev/)** que se
 ejecuta contra los tres clientes y comprueba que se comportan igual: login (correcto y fallido), registro, y listado,
 edición y borrado de embalses. Cada cliente es un proyecto (`angular`, `react`, `flutter`) y se localiza todo con
-identificadores de prueba comunes (`data-testid` en Angular y React; `Semantics(identifier)` en Flutter).
+identificadores de prueba comunes: `data-testid` en Angular y React, y `Semantics(identifier)` en Flutter, que
+Flutter Web vuelca al DOM como atributo `flt-semantics-identifier`. Los embalses que usan las pruebas se crean y se
+borran por API, aunque la prueba falle.
 
 Para ejecutarlas en local hace falta el stack levantado (ver [Puesta en marcha](#puesta-en-marcha)) y Chrome:
 
@@ -174,14 +174,21 @@ npx playwright test                    # los tres clientes
 npx playwright test --project=react    # solo uno
 ```
 
-El workflow [`e2e.yml`](.github/workflows/e2e.yml) las lanza en cada PR, también en los de Dependabot: levanta el
-backend y auth desde las imágenes que publica en GHCR el repositorio del backend
-([`docker-compose.backend.yml`](docker-compose.backend.yml)), construye la imagen del cliente, lo arranca y pasa la
-suite (un trabajo por framework). Requiere un paso manual, una sola vez: en los ajustes de cada paquete de GHCR
-(`aquaapp-backend` y `aquaapp-auth`) → *Manage Actions access* → *Add repository* → solo este repositorio, con rol
-*Read*; con eso basta el `GITHUB_TOKEN` del workflow, también en los PRs de Dependabot. Admite además el secreto
-opcional `GHCR_TOKEN` (un PAT con `read:packages`, no recomendado porque da lectura a todos los paquetes del usuario)
-y las variables opcionales `BACKEND_IMAGE` y `AUTH_IMAGE`. Más detalles en [`E2E/README.md`](E2E/README.md).
+Angular y React conservan además los `id` del cliente original, por lo que la batería Selenium del repositorio del
+backend (`aquaapp-webtest`) también puede apuntarse a ellos con `-DbaseUrl=http://localhost:8081/aquaapp/` (o `8082`).
+
+## Integración continua
+
+El workflow [`e2e.yml`](.github/workflows/e2e.yml) lanza las pruebas de sistema en cada PR, también en los de
+Dependabot, y en cada push a `main`. Por cada framework levanta el backend y auth desde las imágenes que publica en
+GHCR el repositorio del backend ([`docker-compose.backend.yml`](docker-compose.backend.yml)), construye la imagen del
+cliente, lo arranca y pasa la suite, en un trabajo independiente por cliente.
+
+Requiere un paso manual, una sola vez: en los ajustes de cada paquete de GHCR (`aquaapp-backend` y `aquaapp-auth`) →
+*Manage Actions access* → *Add repository* → solo este repositorio, con rol *Read*. Con eso basta el `GITHUB_TOKEN`
+del workflow, también en los PRs de Dependabot. Admite además el secreto opcional `GHCR_TOKEN` (un PAT con
+`read:packages`, no recomendado porque da lectura a todos los paquetes del usuario) y las variables opcionales
+`BACKEND_IMAGE` y `AUTH_IMAGE`. Más detalles en [`E2E/README.md`](E2E/README.md).
 
 ## Dependencias
 

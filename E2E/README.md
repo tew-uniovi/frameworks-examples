@@ -10,7 +10,7 @@ HTML donde se publican los identificadores de prueba.
 | # | Caso | Detalle |
 |---|---|---|
 | 1 | Login correcto | `admin` y `ana`: aparece `menu-sesion` con el usuario y `listado-tabla` |
-| 2 | Login fallido | contraseña incorrecta: aparece `auth-error` y la sesión no se inicia (`menu-sesion` sigue en «Cuenta») |
+| 2 | Login fallido | contraseña incorrecta: aparece `auth-error` y la sesión no se inicia (`menu-sesion` sigue en "Cuenta") |
 | 3 | Registro | usuario único `e2e-<timestamp>`: registrar, se abre el login, iniciar sesión con la cuenta nueva; y registro con contraseñas distintas (`auth-error`, no se crea la cuenta) |
 | 4 | Listar | embalse de prueba creado por API: su fila aparece (con nombre y capacidad) tras filtrar por su nombre |
 | 5 | Editar | como `admin`, cambia el nivel de 40 a 55; la fila lo refleja y la API lo confirma |
@@ -70,7 +70,7 @@ Las pruebas localizan todo con `page.getByTestId(...)`. El atributo cambia segú
 
 | Zona | Identificadores |
 |---|---|
-| Navegación | `menu-embalses`, `menu-listado`, `menu-nuevo`, `menu-sesion` (contiene «Hola, \<usuario\>» con sesión y «Cuenta» sin ella), `menu-login`, `menu-registro`, `menu-logout` |
+| Navegación | `menu-embalses`, `menu-listado`, `menu-nuevo`, `menu-sesion` (contiene "Hola, \<usuario\>" con sesión y "Cuenta" sin ella), `menu-login`, `menu-registro`, `menu-logout` |
 | Diálogo de acceso | `auth-dialogo`, `auth-usuario`, `auth-password`, `auth-password2` (solo registro), `auth-enviar`, `auth-cancelar`, `auth-cambiar` (login ↔ registro), `auth-error` (solo tras un fallo) |
 | Listado | `listado-filtro`, `listado-tabla`, `fila-embalse-<id>` (contiene nombre, capacidad y nivel), `editar-embalse-<id>`, `eliminar-embalse-<id>` |
 | Formulario | `form-nombre`, `form-capacidad`, `form-nivel`, `form-guardar` |

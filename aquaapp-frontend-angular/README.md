@@ -34,11 +34,7 @@
 
 <p align="center">
   <a href="#capturas-de-pantalla"><img src="https://img.shields.io/badge/-Capturas-4e6eac?style=flat-square"/></a>
-  <a href="#mapa-de-navegación"><img src="https://img.shields.io/badge/-Mapa%20de%20Navegación-4e6eac?style=flat-square"/></a>
-  <a href="#arquitectura"><img src="https://img.shields.io/badge/-Arquitectura-4e6eac?style=flat-square"/></a>
   <a href="#instalación-y-puesta-en-marcha"><img src="https://img.shields.io/badge/-Instalación-4e6eac?style=flat-square"/></a>
-  <a href="#pruebas"><img src="https://img.shields.io/badge/-Pruebas-4e6eac?style=flat-square"/></a>
-  <a href="#integración-continua"><img src="https://img.shields.io/badge/-CI-4e6eac?style=flat-square"/></a>
 </p>
 
 ## Autor
@@ -47,39 +43,11 @@
 
 ## Índice
 
-- [Descripción del proyecto](#descripción-del-proyecto)
 - [Capturas de pantalla](#capturas-de-pantalla)
 - [Estructura del proyecto](#estructura-del-proyecto)
-- [Mapa de navegación](#mapa-de-navegación)
-- [Arquitectura](#arquitectura)
 - [Requisitos previos](#requisitos-previos)
 - [Instalación y puesta en marcha](#instalación-y-puesta-en-marcha)
-- [Pruebas](#pruebas)
-- [Integración continua](#integración-continua)
 - [Licencia](#licencia)
-
-## Descripción del proyecto
-
-**Aquaapp (variante Angular)** es una reimplementación del cliente web de Aquaapp, la aplicación para consultar y
-gestionar los embalses de una cuenca. El original es una SPA en HTML5, CSS3 y TypeScript puro con Bootstrap
-(`aquaapp-cliente`, en el repositorio `YYyy-tew-ZZ-UOXXXXX`); esta variante ofrece **la misma funcionalidad** con
-**Angular 22** (componentes *standalone*, *signals* y detección de cambios *zoneless*) y **Angular Material**
-(Material Design 3) en lugar de Bootstrap. Consume la API REST del backend Spring Boot y el servicio de
-autenticación en Rust de `YYyy-tew-ZZ-UOXXXXX`.
-
-- **Login y registro** en un único diálogo modal (`MatDialog`, con las acciones «Cancelar» y la principal alineadas a la derecha), con la sesión (JWT) guardada en `sessionStorage`.
-- **CRUD de embalses**: listado, alta, edición y borrado contra `/api/embalses`, con el JWT en `Authorization: Bearer`.
-- **Listado** con fecha de actualización (`Intl`), filtro por nombre, paginación de 5 en 5 y panel lateral con el
-  número de embalses y el nivel medio.
-- **Formulario** de alta/edición incrustado en la página (no es un diálogo) con validación reactiva: el nivel actual
-  no puede superar la capacidad.
-- **Gestión de errores de sesión**: un `401` inesperado (o un token caducado según su claim `exp`) limpia la sesión y
-  muestra la vista «Sesión no válida»; un `403` (usuario de solo lectura intentando escribir) muestra un aviso.
-- **Tema Material 3** (azul) con **modo claro y oscuro** según el sistema (`color-scheme: light dark`), tipografía Roboto e iconos Material, todo desde tokens `--mat-sys-*`.
-- **Selector de idioma** (es/en), con los textos cargados en tiempo de ejecución desde `public/i18n/*.json`
-  (las mismas claves que el cliente original) y números y fechas formateados con `Intl`.
-- **Despliegue con Docker**: nginx sirve la SPA bajo `/aquaapp/` y hace de proxy inverso de `/api` y `/auth`, de modo
-  que el navegador nunca cruza de origen (sin CORS).
 
 ## Capturas de pantalla
 
@@ -93,7 +61,7 @@ con la versión de **escritorio** (izquierda) y la de **móvil** (derecha).
   <br/>
   <em><b>Figura 1 · Inicio de sesión.</b> Sin token en <code>sessionStorage</code> la aplicación arranca con este
   diálogo modal (<code>MatDialog</code>). Siguiendo las convenciones de Material, el título va arriba, los campos en el contenido y,
-  en la fila de acciones, «Regístrate» a la izquierda y «Cancelar» y «Entrar» a la derecha. Si las credenciales son
+  en la fila de acciones, "Regístrate" a la izquierda y "Cancelar" y "Entrar" a la derecha. Si las credenciales son
   válidas guarda el JWT y muestra el listado; si no, indica el error en el propio formulario.</em>
 </p>
 
@@ -102,7 +70,7 @@ con la versión de **escritorio** (izquierda) y la de **móvil** (derecha).
   &nbsp;
   <img src="img/captura-listado-filtro-movil.svg" alt="Listado de embalses filtrado por nombre en móvil" width="162"/>
   <br/>
-  <em><b>Figura 2 · Listado con filtro.</b> Título de la página con el botón «Nuevo embalse» y, dentro de una tarjeta
+  <em><b>Figura 2 · Listado con filtro.</b> Título de la página con el botón "Nuevo embalse" y, dentro de una tarjeta
   (<code>MatCard</code> con borde), el filtro por nombre ("Tanes") y la tabla de embalses (<code>MatTable</code>) paginada
   de 5 en 5 (<code>MatPaginator</code>). A un lado, otra tarjeta hace de panel lateral con los indicadores (nº de embalses y
   nivel medio). Usuario <code>ana</code> (rol <code>USER</code>).</em>
@@ -125,7 +93,7 @@ con la versión de **escritorio** (izquierda) y la de **móvil** (derecha).
   <img src="img/captura-listado-menu-movil.svg" alt="Listado con el menú Embalses desplegado en móvil" width="162"/>
   <br/>
   <em><b>Figura 4 · Menú y panel de indicadores.</b> Sesión del administrador (<code>admin</code>): la barra superior
-  muestra el saludo «Hola, admin» y el menú <b>Embalses</b> (<code>MatMenu</code>) con «Listado» y «Nuevo embalse».
+  muestra el saludo "Hola, admin" y el menú <b>Embalses</b> (<code>MatMenu</code>) con "Listado" y "Nuevo embalse".
   En móvil los menús se reducen a su icono.</em>
 </p>
 
@@ -135,7 +103,7 @@ con la versión de **escritorio** (izquierda) y la de **móvil** (derecha).
   <img src="img/captura-error-403-movil.svg" alt="Aviso de permiso denegado al intentar guardar con un usuario de solo lectura, en móvil" width="162"/>
   <br/>
   <em><b>Figura 5 · Error 403.</b> Un usuario de solo lectura (<code>ana</code>) intenta guardar: el backend responde
-  <code>403</code> y la aplicación muestra el aviso «No tienes permiso para esta acción» (<code>MatSnackBar</code>, con la acción «Cerrar»)
+  <code>403</code> y la aplicación muestra el aviso "No tienes permiso para esta acción" (<code>MatSnackBar</code>, con la acción "Cerrar")
   sin perder lo escrito en el formulario.</em>
 </p>
 
@@ -151,7 +119,7 @@ con la versión de **escritorio** (izquierda) y la de **móvil** (derecha).
 │   │   ├── 📄 listado.*                          # Filtro, tabla paginada y acciones editar/eliminar
 │   │   ├── 📄 formulario.*                       # Alta y edición de embalses (formulario reactivo)
 │   │   ├── 📄 auth-dialog.*                      # Diálogo de login y registro
-│   │   ├── 📄 error-auth.ts                      # Vista «Sesión no válida»
+│   │   ├── 📄 error-auth.ts                      # Vista "Sesión no válida"
 │   │   ├── 📄 panel.ts                           # Panel lateral con los indicadores
 │   │   ├── 📄 sesion.service.ts                  # JWT, usuario, caducidad, login y registro
 │   │   ├── 📄 embalse.service.ts                 # CRUD contra /api/embalses y estado del listado
@@ -171,7 +139,7 @@ con la versión de **escritorio** (izquierda) y la de **móvil** (derecha).
 │   └── 📄 default.conf.template                  # Estáticos bajo /aquaapp/ + proxy /api y /auth
 ├── 📁 img/                                       # Capturas SVG de este README (los logos están en ../img)
 ├── 📄 Dockerfile                                 # Compilación con Node y servidor nginx
-├── 📄 proxy.conf.json                            # Proxy de «ng serve» (desarrollo)
+├── 📄 proxy.conf.json                            # Proxy de "ng serve" (desarrollo)
 ├── 📄 angular.json
 ├── 📄 tsconfig*.json
 └── 📄 package.json
@@ -191,68 +159,6 @@ con la versión de **escritorio** (izquierda) y la de **móvil** (derecha).
 - 📄 `nginx/default.conf.template` — Plantilla de nginx; el contenedor sustituye `BACKEND_URL` y `AUTH_URL` al
   arrancar.
 - 📄 `proxy.conf.json` — Reenvía `/api` y `/auth` durante el desarrollo con `npm start`.
-
-## Mapa de navegación
-
-Diagrama de navegación entre las pantallas de la aplicación:
-
-```mermaid
-stateDiagram-v2
-    [*] --> Login: sin token
-    [*] --> Listado: con token
-
-    Login --> Listado: login correcto
-    Login --> Login: credenciales inválidas
-    Login --> Registro: «Regístrate»
-    Registro --> Login: cuenta creada / «Inicia sesión»
-    Registro --> Registro: contraseñas distintas o usuario ya existente
-
-    Listado --> Formulario: «Nuevo embalse» / editar
-    Formulario --> Listado: guardar correcto / «Listado»
-    Formulario --> Formulario: nivel > capacidad (validación) o 403
-    Listado --> Listado: eliminar / filtrar / paginar
-
-    Listado --> Login: «Salir»
-    Formulario --> Login: «Salir»
-
-    Listado --> SesionNoValida: 401 o token caducado
-    Formulario --> SesionNoValida: 401 o token caducado
-    SesionNoValida --> Login: «Ir a iniciar sesión»
-```
-
-`Login` y `Registro` son el mismo diálogo (`MatDialog`) en dos modos; `Listado`, `Formulario` y `SesionNoValida`
-son componentes que se alternan dentro de `<main>` según un *signal* de `VistaService`, sin recargar la página.
-
-## Arquitectura
-
-La SPA se compila a ficheros estáticos que sirve nginx bajo `/aquaapp/`. El mismo nginx actúa de proxy inverso:
-`/api/*` va al backend Spring Boot y `/auth/*` (sin el prefijo) al servicio de autenticación en Rust. Los tres
-contenedores comparten la red de Docker `aquaapp-network`, y el navegador solo habla con un origen.
-
-```mermaid
-flowchart LR
-    subgraph NAV["🧑 Navegador"]
-        APP["aquaapp-frontend-angular<br/>Angular + Angular Material"]
-    end
-
-    subgraph NGINX["nginx (contenedor aquaapp-frontend-angular · puerto 8081)"]
-        STATIC["/aquaapp/ → index.html, JS, CSS, i18n"]
-        PROXYAPI["/api/ → proxy"]
-        PROXYAUTH["/auth/ → proxy (quita el prefijo)"]
-    end
-
-    subgraph NET["Red Docker «aquaapp-network» (YYyy-tew-ZZ-UOXXXXX)"]
-        BACKEND["backend<br/>Spring Boot · 8080"]
-        AUTH["auth<br/>Rust · 9000"]
-    end
-
-    APP -- "GET /aquaapp/" --> STATIC
-    APP -- "GET/POST/PUT/DELETE /api/embalses<br/>Authorization: Bearer JWT" --> PROXYAPI
-    APP -- "POST /auth/login · /auth/register" --> PROXYAUTH
-    PROXYAPI -- "BACKEND_URL" --> BACKEND
-    PROXYAUTH -- "AUTH_URL" --> AUTH
-    AUTH -- "JWT" --> APP
-```
 
 ## Requisitos previos
 
@@ -312,43 +218,6 @@ docker compose up -d --build angular
 La aplicación queda en **http://localhost:8081/aquaapp/** (`/` redirige a `/aquaapp/`). Se puede usar otro backend con
 `-e BACKEND_URL=... -e AUTH_URL=...`; como nginx resuelve los nombres en tiempo de ejecución, el contenedor arranca
 aunque el backend todavía no exista.
-
-## Pruebas
-
-### Pruebas unitarias
-
-```bash
-npm test        # ng test: Vitest + jsdom (11 pruebas en 4 ficheros)
-```
-
-Cubren la lógica sin interfaz: `SesionService` (token, usuario, caducidad, login), `EmbalseService` (filtro,
-paginación de 5, nivel medio, conservar el filtro al recargar) y `authInterceptor` (cabecera `Bearer`, `401` local con
-el token caducado, peticiones ajenas a `/api`).
-
-### Pruebas de sistema
-
-Las pruebas de sistema no viven en esta carpeta: están en la carpeta [`E2E/`](../E2E) de la raíz del repositorio, una
-**única suite de Playwright** que se ejecuta igual contra los tres clientes (Angular, React y Flutter). Para ello esta
-variante expone un atributo `data-testid` en los elementos que usan las pruebas (`menu-embalses`, `menu-sesion`,
-`auth-usuario`, `auth-password`, `auth-enviar`, `auth-error`, `listado-tabla`, `fila-embalse-<id>`,
-`editar-embalse-<id>`, `form-nombre`, `form-guardar`, `aviso`, `sesion-no-valida`...), sin dejar de conservar los `id`
-que ya tenía. Con el stack y este contenedor en marcha (`docker compose up -d --build angular`):
-
-```bash
-cd E2E
-npm ci
-npx playwright test --project=angular
-```
-
-Además, el flujo completo se comprobó a mano con Playwright: login como `admin`, listado, filtro, alta (incluida la validación
-del nivel), edición, borrado, cambio de idioma (y de `<html lang>`), registro con contraseñas distintas, `403` con `ana`
-(snackbar y su acción «Cerrar»), `401` con un token caducado, orden del tabulador y trampa de foco en el diálogo, cierre
-con «Cancelar» y con Esc, y modo oscuro, sin errores de consola salvo los propios `401`/`403`.
-
-## Integración continua
-
-Esta variante todavía no tiene un *workflow* de GitHub Actions propio (en la raíz del repositorio solo hay
-configuración de Dependabot). Los comandos que debería ejecutar son `npm ci`, `npm test` y `npm run build`.
 
 ## Licencia
 

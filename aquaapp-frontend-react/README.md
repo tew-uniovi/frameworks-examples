@@ -34,11 +34,7 @@
 
 <p align="center">
   <a href="#capturas-de-pantalla"><img src="https://img.shields.io/badge/-Capturas-4e6eac?style=flat-square"/></a>
-  <a href="#mapa-de-navegación"><img src="https://img.shields.io/badge/-Mapa%20de%20Navegación-4e6eac?style=flat-square"/></a>
-  <a href="#arquitectura"><img src="https://img.shields.io/badge/-Arquitectura-4e6eac?style=flat-square"/></a>
   <a href="#instalación-y-puesta-en-marcha"><img src="https://img.shields.io/badge/-Instalación-4e6eac?style=flat-square"/></a>
-  <a href="#pruebas"><img src="https://img.shields.io/badge/-Pruebas-4e6eac?style=flat-square"/></a>
-  <a href="#integración-continua"><img src="https://img.shields.io/badge/-CI-4e6eac?style=flat-square"/></a>
 </p>
 
 ## Autor
@@ -47,43 +43,11 @@
 
 ## Índice
 
-- [Descripción del proyecto](#descripción-del-proyecto)
 - [Capturas de pantalla](#capturas-de-pantalla)
 - [Estructura del proyecto](#estructura-del-proyecto)
-- [Mapa de navegación](#mapa-de-navegación)
-- [Arquitectura](#arquitectura)
 - [Requisitos previos](#requisitos-previos)
 - [Instalación y puesta en marcha](#instalación-y-puesta-en-marcha)
-- [Pruebas](#pruebas)
-- [Integración continua](#integración-continua)
 - [Licencia](#licencia)
-
-## Descripción del proyecto
-
-**Aquaapp (React)** es una de las variantes del cliente web de Aquaapp, la aplicación de gestión de recursos
-hídricos del Principado de Asturias de la práctica de Tecnologías Web. Es una SPA construida con **React 19,
-TypeScript y Vite**, con la interfaz en **Material UI (MUI)**, que reproduce la funcionalidad del cliente original
-(HTML + TypeScript sin framework, en `aquaapp-cliente` de `YYyy-tew-ZZ-UOXXXXX`) y consume la misma API REST: el
-backend Spring Boot (embalses) y el servicio de autenticación en Rust, ambos del repositorio `YYyy-tew-ZZ-UOXXXXX`.
-
-- **Login y registro** en un único diálogo modal; el JWT se guarda en `sessionStorage` (clave `jwt`), el usuario se
-  lee del claim `sub` y la caducidad del claim `exp`.
-- **CRUD de embalses** contra `/api/embalses` con `Authorization: Bearer`: listado, alta, edición y borrado.
-- **Listado** con fecha de actualización formateada con `Intl`, filtro por nombre, paginación de 5 en 5 (`TablePagination`)
-  y panel lateral con el número de embalses y el nivel medio.
-- **Formulario de alta/edición** incrustado en la página (no es un modal), con validación: el nivel actual no puede
-  superar la capacidad.
-- **Gestión de errores de sesión y permisos**: un `401` inesperado limpia la sesión y muestra la vista «Sesión no
-  válida»; un `403` (usuario `USER`, solo lectura) muestra «No tienes permiso para esta acción».
-- **Aspecto Material Design** con MUI: tema derivado del azul del logo, que sigue el modo claro u oscuro del sistema
-  (`prefers-color-scheme`), y tipografía Roboto autoalojada.
-- **Selector de idioma** (es/en): los textos se cargan en tiempo de ejecución desde `public/i18n/*.json` (los
-  mismos ficheros del cliente original) y el idioma se recuerda en `localStorage`.
-- **Contenedor Docker** (multi-stage: Node → Nginx) que sirve la SPA bajo `/aquaapp/` y hace de proxy inverso de
-  `/api/*` hacia el backend y de `/auth/*` hacia el servicio de autenticación.
-
-Es una de las tres variantes del cliente (Angular, React y Flutter) que viven en el repositorio
-`frameworks-examples`.
 
 ## Capturas de pantalla
 
@@ -96,7 +60,7 @@ Es una de las tres variantes del cliente (Angular, React y Flutter) que viven en
   <img src="img/captura-login-movil.svg" alt="Diálogo de inicio de sesión en móvil" width="162"/>
   <br/>
   <em><b>Figura 1 · Inicio de sesión.</b> Al arrancar sin token se abre el diálogo de login (<code>Dialog</code> de
-  MUI con <code>DialogActions</code>: «Cancelar» y «Entrar»), compartido con el registro. Si las credenciales son
+  MUI con <code>DialogActions</code>: "Cancelar" y "Entrar"), compartido con el registro. Si las credenciales son
   válidas guarda el JWT y pasa al listado; si no, muestra el error en el propio formulario.</em>
 </p>
 
@@ -106,7 +70,7 @@ Es una de las tres variantes del cliente (Angular, React y Flutter) que viven en
   <img src="img/captura-listado-filtro-movil.svg" alt="Listado de embalses filtrado por nombre en móvil" width="162"/>
   <br/>
   <em><b>Figura 2 · Listado con filtro por nombre.</b> Tabla de embalses con filtro, paginación de 5 en 5
-  (<code>TablePagination</code>, «Página X de Y» y flechas con nombre accesible), botones de editar y eliminar
+  (<code>TablePagination</code>, "Página X de Y" y flechas con nombre accesible), botones de editar y eliminar
   (<code>IconButton</code> con <code>Tooltip</code> y <code>aria-label</code>) y, a la derecha, el panel con el
   número de embalses y el nivel medio. En móvil el panel pasa debajo de la tabla, se oculta la columna Id y los
   menús de la barra quedan reducidos a iconos con <code>Tooltip</code>.</em>
@@ -128,7 +92,7 @@ Es una de las tres variantes del cliente (Angular, React y Flutter) que viven en
   <br/>
   <em><b>Figura 4 · Permisos (403).</b> El usuario <code>ana</code> (rol <code>USER</code>, solo lectura) intenta
   guardar un embalse: el backend responde 403 y el cliente muestra un <code>Snackbar</code> con un
-  <code>Alert</code> («No tienes permiso para esta acción») y un botón para cerrarlo.</em>
+  <code>Alert</code> ("No tienes permiso para esta acción") y un botón para cerrarlo.</em>
 </p>
 
 <p align="center">
@@ -173,7 +137,7 @@ Es una de las tres variantes del cliente (Angular, React y Flutter) que viven en
 
 - 📁 `api/` — Módulo de acceso a la API: `http.ts` (`apiFetch`, que adjunta el JWT y lanza `ErrorApi` si la respuesta no es 2xx), `embalses.ts` (CRUD), `auth.ts` (login y registro) y `token.ts` (`sessionStorage`)
 - 📁 `components/` — Piezas de interfaz reutilizables con MUI: `AppBar` con menús (`Menu`/`MenuItem`), diálogo de login/registro y panel de indicadores
-- 📁 `views/` — Las pantallas que se muestran en `<main>`: listado, formulario de alta/edición y «sesión no válida»
+- 📁 `views/` — Las pantallas que se muestran en `<main>`: listado, formulario de alta/edición y "sesión no válida"
 - 📁 `context/` — `SesionProvider` (usuario y JWT) e `I18nProvider` (textos, idioma y formato `Intl`), con sus hooks `useSesion` y `useI18n`
 - 📁 `hooks/` — `useEmbalses` (datos y operaciones CRUD), `useListado` (filtro y paginación) y `useBodyListo` (atributo `data-listo`)
 - 📁 `utils/` — Lógica sin React, fácil de probar: lectura del JWT, idioma inicial y formatos, filtrado y paginación
@@ -182,69 +146,6 @@ Es una de las tres variantes del cliente (Angular, React y Flutter) que viven en
 - 📄 `src/tema.ts` — Tema de MUI (`createTheme` con variables CSS y esquemas claro/oscuro) a partir del azul del logo
 - 📄 `Dockerfile` — Imagen multi-stage: `node` compila con Vite y `nginx:alpine` sirve el resultado
 - 📄 `vite.config.ts` — `base: '/aquaapp/'`, proxy de desarrollo (`/api`, `/auth`) y configuración de Vitest
-
-## Mapa de navegación
-
-```mermaid
-stateDiagram-v2
-    [*] --> Login: sin token (o token caducado)
-    [*] --> Listado: con token vigente
-
-    Login --> Registro: Regístrate
-    Registro --> Login: cuenta creada / Inicia sesión
-    Login --> Login: credenciales inválidas
-    Login --> Listado: login correcto
-
-    Listado --> Formulario: Nuevo embalse / editar
-    Formulario --> Listado: guardado correcto
-    Formulario --> Formulario: nivel > capacidad / 403
-    Listado --> Listado: filtrar, paginar, eliminar
-    Listado --> Listado: eliminar con 403 (aviso)
-
-    Listado --> SesionNoValida: 401 inesperado
-    Formulario --> SesionNoValida: 401 inesperado
-    SesionNoValida --> Login: Ir a iniciar sesión
-
-    Listado --> Login: Salir
-    Formulario --> Login: Salir
-```
-
-Cada estado es una vista (o el diálogo de autenticación) dentro de la misma página: no hay recarga ni *router*.
-`Login` y `Registro` son el mismo `Dialog` de MUI con distinto contenido; `Listado`, `Formulario` y `SesionNoValida`
-se pintan en `<main>` (el panel de indicadores solo aparece con el listado). Las transiciones de «Nuevo embalse»,
-«Listado» y «Salir» salen de los menús de la barra superior.
-
-## Arquitectura
-
-La SPA se compila a ficheros estáticos y los sirve Nginx, que además actúa de proxy inverso: `/api/*` va al
-backend Spring Boot y `/auth/*` al servicio de autenticación (quitando el prefijo `/auth`). Así el navegador solo
-habla con un origen y no hay problemas de CORS. Nginx se une a la red de Docker del stack de `YYyy-tew-ZZ-UOXXXXX`
-(`aquaapp-network`) para resolver los servicios `backend` y `auth` por nombre.
-
-```mermaid
-flowchart LR
-    subgraph NAV["🧑 Navegador"]
-        APP["aquaapp-frontend-react<br/>React + MUI (SPA)"]
-    end
-
-    subgraph NGINX["Nginx (contenedor aquaapp-frontend-react, puerto 8082 → 80)"]
-        STATIC["/aquaapp/ → estáticos de Vite<br/>(fallback a index.html)"]
-        PROXYAPI["/api/ → proxy"]
-        PROXYAUTH["/auth/ → proxy<br/>(/auth/login → /login)"]
-    end
-
-    subgraph RED["Red Docker compartida: aquaapp-network (YYyy-tew-ZZ-UOXXXXX)"]
-        BACKEND["backend (Spring Boot)<br/>:8080"]
-        AUTH["auth (Rust)<br/>:9000"]
-    end
-
-    APP -- "GET /aquaapp/" --> STATIC
-    APP -- "fetch('/api/embalses')<br/>Authorization: Bearer" --> PROXYAPI
-    PROXYAPI -- "BACKEND_URL" --> BACKEND
-    APP -- "POST /auth/login · /auth/register" --> PROXYAUTH
-    PROXYAUTH -- "AUTH_URL" --> AUTH
-    AUTH -- "JWT" --> APP
-```
 
 ## Requisitos previos
 
@@ -301,43 +202,6 @@ servicio de autenticación:
 
 Nginx arranca aunque `backend` o `auth` no existan todavía (resuelve sus nombres en cada petición): hasta que
 aparezcan, `/api/` y `/auth/` responden `502`.
-
-## Pruebas
-
-```bash
-npm run lint     # oxlint (reglas de React y TypeScript)
-npm test         # Vitest + Testing Library (22 pruebas)
-npm run build    # tsc -b (TypeScript estricto) + vite build
-```
-
-Las **pruebas unitarias** (Vitest, entorno `jsdom`) cubren lo que tiene lógica propia:
-
-- `utils/jwt` — lectura del usuario (`sub`) y de la caducidad (`exp`) del token, incluidos tokens mal formados.
-- `utils/i18n` — idioma inicial (guardado o del navegador), traducción con clave ausente y formatos `Intl`.
-- `utils/listado` y `hooks/useListado` — filtro por nombre, paginación de 5 en 5 (página destino que entrega `TablePagination`, total filtrado), página fuera de rango y nivel medio.
-- `api/embalses` — método, ruta y cabecera `Authorization: Bearer` de cada operación (con `fetch` simulado), propagación del 403 y token caducado tratado como 401 sin llamar al servidor.
-- `views/FormularioView` — validación «nivel ≤ capacidad» y envío con `id: null` (alta) o con el `id` (edición).
-
-Además, el flujo completo (login, orden de tabulación del diálogo, listado, paginación, alta, edición, borrado, cambio de
-idioma, 403 con `ana`, registro, 401, token caducado y modo oscuro) se ha verificado en un Chrome real con Playwright contra el contenedor y el stack Spring.
-
-Las **pruebas de sistema** de esta variante viven en la carpeta [`E2E/`](../E2E) de la raíz del repositorio: una única suite de Playwright que se ejecuta igual contra los tres clientes (Angular, React y Flutter). Para ello el cliente expone atributos `data-testid` (`menu-sesion`, `auth-usuario`, `auth-enviar`, `listado-tabla`, `fila-embalse-<id>`, `form-guardar`, `aviso`...) en los elementos con los que interactúa la suite, sin quitar los `id` existentes. Con el stack levantado (`docker compose up -d --build` en la raíz):
-
-```bash
-cd E2E && npm ci && npx playwright test --project=react
-```
-
-Las pruebas de sistema del cliente original (`aquaapp-webtest`, Selenium + Cucumber) son independientes del
-framework: solo necesitan una URL base. Esta variante conserva los identificadores que usan (`usuario`,
-`password`, `btnLogin`, `menuEmbalses`, `btnAlta`, `nombre`, `capacidadHm3`, `nivelActualHm3`, `btnGuardar`,
-`tabla-embalses`, `mensaje-error`...), de modo que se pueden apuntar a ella con
-`mvn verify -Pe2e -DbaseUrl=http://localhost:8082/aquaapp/` (propiedad `baseUrl` de ese proyecto). Esa
-ejecución no forma parte de las comprobaciones hechas aquí.
-
-## Integración continua
-
-Esta variante **todavía no tiene un workflow de GitHub Actions**. Cuando se añada, bastaría con `npm ci`,
-`npm run lint`, `npm test`, `npm run build` y la construcción de la imagen Docker.
 
 ## Licencia
 
