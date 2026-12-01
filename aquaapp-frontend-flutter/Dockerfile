@@ -14,7 +14,7 @@ RUN flutter build web --release --base-href /aquaapp/ --no-web-resources-cdn
 RUN find build/web/canvaskit -name "*.symbols" -delete && rm -f build/web/canvaskit/skwasm*
 
 # runtime: nginx sirve los estáticos y hace de proxy de /api y /auth
-FROM nginx:1.31.9-alpine-slim
+FROM nginx:1.31.10-alpine-slim
 # Destinos del proxy; se pueden cambiar con `docker run -e` / environment del compose.
 ENV BACKEND_URL=http://backend:8080 \
     AUTH_URL=http://auth:9000 \
