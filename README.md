@@ -115,6 +115,22 @@ docker compose up -d --build
 | React | http://localhost:8082/aquaapp/ | `8082` | `REACT_PORT` |
 | Flutter | http://localhost:8083/aquaapp/ | `8083` | `FLUTTER_PORT` |
 
+Los scripts [`deploy.sh`](deploy.sh) (bash) y [`deploy.ps1`](deploy.ps1) (PowerShell) hacen el paso 2: construyen las
+imágenes, levantan los clientes, esperan a que estén sanos y muestran sus URL. Comprueban antes que existe la red
+compartida y, si no, avisan.
+
+```bash
+./deploy.sh                    # los tres clientes
+./deploy.sh react flutter      # solo algunos
+./deploy.sh --no-build         # sin reconstruir las imágenes
+./deploy.sh --status           # estado y URL
+./deploy.sh --down             # detiene y elimina los contenedores
+./deploy.sh --con-backend      # levanta antes backend y auth desde GHCR
+```
+
+En PowerShell son las mismas opciones: `.\deploy.ps1 react,flutter -NoBuild`, `-Status`, `-Down` y `-ConBackend`. Con
+`--con-backend` hace falta haber iniciado sesión en GHCR (`docker login ghcr.io`) con acceso a los paquetes.
+
 Se puede arrancar solo una variante (`docker compose up -d --build react`). Los puertos, el nombre de la red
 (`AQUAAPP_NETWORK`) y los destinos del proxy (`BACKEND_URL`, `AUTH_URL`) se cambian con un fichero `.env`; hay un
 ejemplo en [`.env.example`](.env.example).
@@ -140,6 +156,7 @@ Usuarios de prueba del servicio de autenticación:
 │   │   └── 📄 e2e.yml             # ejecuta las pruebas de sistema en cada PR, push a main y a mano
 │   └── 📄 dependabot.yml          # actualizaciones mensuales de dependencias, imágenes de Docker y acciones
 ├── 📄 docker-compose.yml          # despliega los tres clientes en la red aquaapp-network
+├── 📄 deploy.sh / deploy.ps1      # despliegan los clientes con Docker Compose (bash y PowerShell)
 ├── 📄 .env.example
 └── 📄 CLAUDE.md                   # guía del repositorio (en inglés)
 ```
