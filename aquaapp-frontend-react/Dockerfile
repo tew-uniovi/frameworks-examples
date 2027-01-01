@@ -1,5 +1,5 @@
 # --- build: compila la SPA con Vite ---
-FROM node:26.13.1-alpine AS build
+FROM node:26.15.1-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -7,7 +7,7 @@ COPY . .
 RUN npm run build
 
 # --- runtime: nginx sirve /aquaapp/ y hace de proxy de /api y /auth ---
-FROM nginx:1.31.10-alpine-slim
+FROM nginx:1.31.11-alpine-slim
 # El entrypoint de la imagen aplica envsubst a /etc/nginx/templates/*.template
 ENV BACKEND_URL=http://backend:8080 \
     AUTH_URL=http://auth:9000
